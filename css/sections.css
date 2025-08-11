@@ -1,0 +1,449 @@
+/* Bagian: Hero slider – mengatur slide dan indikator */
+.hero-slider {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.slide-content {
+  position: relative;
+  max-width: 800px;
+  padding: 0 20px;
+  z-index: 1;
+}
+
+/* Animasi sederhana untuk teks hero */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: fadeInUp 1s ease-out;
+}
+.slide p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.slide-indicators {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.indicator {
+  width: 30px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.indicator.active {
+  background: var(--white);
+  width: 40px;
+}
+
+/* Bagian: About */
+.about {
+  padding: 100px 0;
+  background: var(--white);
+}
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+.about-text h3 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.about-text p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+.about-img {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+.about-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bagian: Products */
+.products {
+  padding: 80px 0;
+  background: var(--light);
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.product-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+}
+.product-img {
+  height: 220px;
+  overflow: hidden;
+}
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-img img {
+  transform: scale(1.05);
+}
+.product-info {
+  padding: 18px;
+}
+.product-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.product-info p {
+  color: #666;
+  margin-bottom: 12px;
+}
+.price {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Bagian: About */
+.about {
+  padding: 80px 0;
+  background: var(--white);
+}
+.about .about-content {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* kiri: deskripsi, kanan: gambar */
+  align-items: center;
+  gap: 32px;
+}
+.about .about-text p { margin-bottom: 14px; }
+.about .about-img {
+  display: flex;
+  flex-direction: column; /* jika ada 2 gambar, ditumpuk rapi */
+}
+.about .about-img img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  display: block;
+}
+.about .about-img img + img { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .about .about-content {
+    /* Mobile: tumpuk vertikal dengan gambar di atas deskripsi */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about .about-img { order: -1; }
+}
+
+/* Bagian: Testimonials */
+.testimonials {
+  padding: 60px 0; /* lebih ringkas agar tidak memakan ruang */
+  background: var(--white);
+  position: relative;
+  overflow: hidden; /* sembunyikan area di luar saat animasi */
+}
+.testimonial-slider {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 10px; /* lebih kecil */
+  overflow: hidden; /* sembunyikan track saat bergerak */
+  position: relative; /* untuk posisikan tombol */
+  cursor: grab; /* indikasi bisa diseret */
+}
+.testimonial-slider.dragging { cursor: grabbing; }
+/* Track yang bergerak horizontal */
+.testimonials .testimonial-slider .testimonial-track {
+  display: flex !important;
+  flex-wrap: nowrap !important; /* pastikan horizontal, tidak turun ke bawah */
+  gap: 20px;
+  width: max-content; /* agar selebar konten untuk dapat ditranslasikan */
+  transform: translateX(0);
+}
+.testimonials .testimonial {
+  background: var(--white);
+  padding: 20px; /* lebih kecil */
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  margin: 10px; /* lebih kecil */
+  min-width: 320px; /* lebar kartu untuk tampilan horizontal */
+  width: 320px; /* paksa lebar kartu agar tidak melebar 100% */
+  flex: 0 0 320px !important; /* jangan menyusut/berbungkus */
+  display: flex;            /* susun konten vertikal agar author sejajar */
+  flex-direction: column;
+}
+.testimonial-content {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  min-height: 110px; /* samakan tinggi konten agar nama/jabatan rata bawah */
+  flex: 1 0 auto;   /* dorong author ke posisi yang sama */
+}
+.testimonial-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto; /* dorong ke bawah agar posisi nama/jabatan sejajar antar kartu */
+}
+.testimonial-author .rating {
+  display: inline-flex;
+  gap: 4px;
+  color: #f6a723; /* warna bintang */
+  font-size: 1.05rem;
+}
+.testimonial-author .rating .fa-star { color: inherit; }
+.testimonial-author img {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary-light);
+}
+.author-info h4 {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.author-info p {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* Tombol navigasi testimoni */
+.testimonial-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  opacity: 0.9;
+}
+.testimonial-btn:hover { opacity: 1; }
+.testimonial-btn.prev { left: 0; }
+.testimonial-btn.next { right: 0; }
+
+/* Bagian: Contact */
+.contact {
+  padding: 100px 0;
+  background: var(--light);
+}
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+.contact-info {
+  padding: 26px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.contact-info h3 {
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: #555;
+}
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.social-links a {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.contact-form {
+  padding: 26px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Bagian: Footer */
+footer {
+  background: #222;
+  color: #eee;
+  padding: 40px 0 20px;
+}
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.footer-about p {
+  color: #cfcfcf;
+}
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+.footer-links a {
+  color: #cfcfcf;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: #fff;
+}
+.footer-newsletter .newsletter-form {
+  display: flex;
+  gap: 10px;
+}
+.footer-newsletter input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #444;
+  background: #111;
+  color: #eee;
+  border-radius: 8px;
+}
+.footer-newsletter button {
+  padding: 0 14px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.footer-bottom {
+  text-align: center;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* Bagian: Responsif (<=768px) */
+/* Biarkan horizontal hingga layar sangat kecil */
+@media (max-width: 420px) {
+  .about-content {
+    flex-direction: column;
+  }
+  .hero-slider {
+    height: 64vh;
+  }
+  /* Pada mobile: tampilkan vertikal dan matikan animasi untuk kenyamanan */
+  .testimonial-slider {
+    width: 100%;
+    padding: 0 20px;
+    overflow: visible;
+  }
+  .testimonial-track {
+    display: block; /* tumpuk vertikal */
+    width: 100%;
+  }
+  .testimonial {
+    min-width: auto;
+    flex: 1 1 auto;
+    margin: 12px 0;
+    width: auto;
+  }
+  .testimonial-btn { display: none; }
+}
